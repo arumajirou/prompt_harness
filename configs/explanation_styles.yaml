@@ -1,0 +1,39 @@
+styles:
+  basic:
+    description: 初心者が全体像をつかめる説明。
+    structure:
+      - 結論
+      - 全体像
+      - 手順
+      - 例
+      - 注意点
+
+  deep:
+    description: 背景、設計判断、比較、限界まで含める説明。
+    structure:
+      - 結論
+      - 背景
+      - 技術構造
+      - 比較
+      - 実装案
+      - リスク
+      - 次のアクション
+
+  step_by_step:
+    description: 手順を分解して段階的に説明。
+    structure:
+      - ゴール
+      - 前提
+      - Step 1
+      - Step 2
+      - Step 3
+      - 検証
+
+  comparative:
+    description: 複数案を表とグラフで比較する説明。
+    structure:
+      - 比較軸
+      - 候補一覧
+      - スコア
+      - 推奨案
+      - 判断理由

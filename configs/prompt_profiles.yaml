@@ -1,0 +1,36 @@
+profiles:
+  beginner_short:
+    label: 初心者向け短縮版
+    explanation_depth: basic
+    tone: clear
+    diagrams: [flowchart]
+    research_mode: light
+    output_style: html_card
+    validation_level: standard
+
+  deep_research:
+    label: 深掘り調査版
+    explanation_depth: deep
+    tone: technical
+    diagrams: [flowchart, sequence, matrix]
+    research_mode: multi_source
+    output_style: report
+    validation_level: strict
+
+  mermaid_material:
+    label: Mermaid図解資料版
+    explanation_depth: step_by_step
+    tone: educational
+    diagrams: [flowchart, sequence, gantt, mindmap]
+    research_mode: with_fact_check
+    output_style: html_with_diagrams
+    validation_level: strict
+
+  plotly_dashboard:
+    label: Plotly可視化版
+    explanation_depth: comparative
+    tone: analytical
+    diagrams: [bar, scatter, table]
+    research_mode: multi_source
+    output_style: interactive_report
+    validation_level: standard

@@ -1,0 +1,27 @@
+source_weights:
+  official_docs: 1.00
+  peer_reviewed_paper: 0.95
+  arxiv_preprint: 0.75
+  github_repository: 0.70
+  model_repository: 0.68
+  huggingface_trending: 0.65
+  personal_blog: 0.40
+  reddit_discussion: 0.35
+  unknown: 0.20
+
+freshness_bonus:
+  updated_within_30_days: 0.10
+  updated_within_180_days: 0.05
+  unknown_date: 0.00
+
+rules:
+  - id: reddit_not_final_evidence
+    description: Redditは仮説生成に使い、最終根拠にはしない。
+  - id: arxiv_requires_warning
+    description: arXivは査読前の可能性を明記する。
+  - id: official_docs_preferred
+    description: 公式ドキュメントを最優先する。
+  - id: implementation_check
+    description: GitHubやHugging Faceは実装・利用可能性の確認に使う。
+  - id: recent_fact_requires_recheck
+    description: 最新性が重要な事実は都度確認する。

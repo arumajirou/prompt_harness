@@ -1,0 +1,41 @@
+app:
+  title: "Prompt Harness GUI"
+  layout: "wide"
+  default_profile: "deep_research"
+
+pages:
+  - key: "home"
+    label: "ホーム"
+  - key: "prompt_builder"
+    label: "プロンプト作成"
+  - key: "research_sources"
+    label: "調査ソース"
+  - key: "diagram_builder"
+    label: "図解作成"
+  - key: "report_builder"
+    label: "帳票作成"
+  - key: "preview_export"
+    label: "プレビュー・出力"
+
+default_options:
+  explanation_depth:
+    - "short"
+    - "basic"
+    - "deep"
+    - "step_by_step"
+    - "comparative"
+  output_formats:
+    - "html"
+    - "markdown"
+    - "json"
+    - "mermaid"
+    - "plotly"
+  diagram_types:
+    - "flowchart"
+    - "sequence"
+    - "gantt"
+    - "mindmap"
+  research_modes:
+    - "light"
+    - "multi_source"
+    - "with_fact_check"

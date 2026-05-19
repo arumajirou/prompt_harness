@@ -1,0 +1,91 @@
+sources:
+  - id: huggingface_papers_trending
+    name: Hugging Face Papers Trending
+    url: https://huggingface.co/papers/trending
+    source_type: huggingface_trending
+    use_for: [trend_scan, paper_discovery]
+    caution: "トレンド把握向け。論文の妥当性は原文・実装・引用状況で再確認する。"
+
+  - id: github_trending_python_daily
+    name: GitHub Trending Python Daily
+    url: https://github.com/trending/python?since=daily
+    source_type: github_repository
+    use_for: [implementation_discovery, trend_scan]
+    caution: "スター数や話題性は品質保証ではない。README、issue、更新頻度を確認する。"
+
+  - id: huggingface_models
+    name: Hugging Face Models
+    url: https://huggingface.co/models
+    source_type: model_repository
+    use_for: [model_discovery, implementation_reference]
+    caution: "ライセンス、タスク、更新日、評価指標を確認する。"
+
+  - id: huggingface_time_series_models
+    name: Hugging Face Time Series Forecasting Models
+    url: https://huggingface.co/models?pipeline_tag=time-series-forecasting
+    source_type: model_repository
+    use_for: [forecasting_model_discovery]
+    caution: "時系列タスクの前処理、予測期間、評価指標の差に注意する。"
+
+  - id: reddit
+    name: Reddit
+    url: https://www.reddit.com/
+    source_type: reddit_discussion
+    use_for: [pain_point_discovery, idea_generation]
+    caution: "事実確認には使わない。仮説生成・現場感の把握に限定する。"
+
+  - id: claude_prompt_engineering
+    name: Claude Prompt Engineering Overview
+    url: https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/overview
+    source_type: official_docs
+    use_for: [prompt_design, best_practices]
+    caution: "Claude向けの設計思想として扱い、モデル差分を考慮する。"
+
+  - id: openai_codex_custom_prompts
+    name: OpenAI Codex Custom Prompts
+    url: https://developers.openai.com/codex/custom-prompts
+    source_type: official_docs
+    use_for: [agent_instruction_design]
+    caution: "非推奨・移行情報がある可能性があるため、最新状態を確認する。"
+
+  - id: openai_academy_prompt_packs
+    name: OpenAI Academy Prompt Packs
+    url: https://academy.openai.com/public/tags/prompt-packs-6849a0f98c613939acef841c
+    source_type: official_docs
+    use_for: [prompt_examples]
+    caution: "サンプルとして扱い、自組織の目的に合わせて評価する。"
+
+  - id: openai_chatgpt_prompt_best_practices
+    name: OpenAI ChatGPT Prompt Engineering Best Practices
+    url: https://help.openai.com/ja-jp/articles/10032626-prompt-engineering-best-practices-for-chatgpt
+    source_type: official_docs
+    use_for: [prompt_design, best_practices]
+    caution: "一般向けベストプラクティスとして扱う。"
+
+  - id: arxiv
+    name: arXiv
+    url: https://arxiv.org/
+    source_type: arxiv_preprint
+    use_for: [paper_discovery, prior_research]
+    caution: "査読済みとは限らない。会議版・ジャーナル版・実装有無を確認する。"
+
+  - id: qiita_prompt_article
+    name: Qiita Prompt Article
+    url: https://qiita.com/nogataka/items/d1b3fcf355c630cd7fc8
+    source_type: personal_blog
+    use_for: [practical_examples, japanese_context]
+    caution: "個人記事として扱い、公式情報で裏取りする。"
+
+  - id: openai_harness_engineering
+    name: OpenAI Harness Engineering
+    url: https://openai.com/ja-JP/index/harness-engineering/
+    source_type: official_docs
+    use_for: [harness_design, agent_instruction_design]
+    caution: "設計思想の中核資料として扱う。"
+
+  - id: docbase_prompt_article
+    name: DocBase Prompt Article
+    url: https://help.docbase.io/posts/3719897
+    source_type: official_docs
+    use_for: [documentation_prompting, japanese_context]
+    caution: "DocBaseの文脈に依存するため、汎用化して使う。"

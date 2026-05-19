@@ -1,0 +1,52 @@
+topic: "プロンプトハーネスと図解付き調査プロンプト集"
+summary: "設定ファイル、プロンプト部品、図解テンプレートを組み合わせ、HTML帳票として出力するMVP。"
+records:
+  - title: "OpenAI Harness Engineering"
+    url: "https://openai.com/ja-JP/index/harness-engineering/"
+    source_type: "official_docs"
+    summary: "AGENTS.mdを入口として、詳細文書やタスク計画を分離する設計思想。"
+    evidence: "長大な単一プロンプトではなく、必要な文脈を段階的に参照する。"
+    tags: ["harness", "agent", "prompt"]
+    metrics:
+      relevance: 0.95
+      trend: 0.80
+
+  - title: "Claude Prompt Engineering Overview"
+    url: "https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/overview"
+    source_type: "official_docs"
+    summary: "成功条件、明確な指示、文脈、例を使ったプロンプト改善の考え方。"
+    evidence: "プロンプトを反復的に改善し、評価基準を先に定義する。"
+    tags: ["prompt", "evaluation", "claude"]
+    metrics:
+      relevance: 0.88
+      trend: 0.70
+
+  - title: "Hugging Face Papers Trending"
+    url: "https://huggingface.co/papers/trending"
+    source_type: "huggingface_trending"
+    summary: "AI論文のトレンド把握に使える。"
+    evidence: "Daily / Weekly / Monthlyのトレンド確認に適する。"
+    tags: ["papers", "trend", "ai"]
+    metrics:
+      relevance: 0.74
+      trend: 0.95
+
+  - title: "GitHub Trending Python Daily"
+    url: "https://github.com/trending/python?since=daily"
+    source_type: "github_repository"
+    summary: "Python実装の注目リポジトリを確認できる。"
+    evidence: "実装例、README、更新頻度、issueを確認する。"
+    tags: ["github", "python", "implementation"]
+    metrics:
+      relevance: 0.78
+      trend: 0.90
+
+  - title: "Reddit"
+    url: "https://www.reddit.com/"
+    source_type: "reddit_discussion"
+    summary: "現場の悩み、流行、ユースケースの仮説を拾う。"
+    evidence: "事実確認には使わず、探索的な案出しに使う。"
+    tags: ["community", "idea", "pain-point"]
+    metrics:
+      relevance: 0.55
+      trend: 0.85

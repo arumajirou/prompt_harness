@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ topic }} - Prompt Harness Report</title>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+  </script>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #2563eb;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+    header {
+      padding: 40px 32px;
+      background: linear-gradient(135deg, #111827, #374151);
+      color: white;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 20px 0;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    h1, h2, h3 { line-height: 1.3; }
+    .muted { color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+    }
+    .score {
+      font-weight: 700;
+      color: var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f3f4f6; }
+    pre {
+      background: #111827;
+      color: #e5e7eb;
+      padding: 18px;
+      overflow-x: auto;
+      border-radius: 12px;
+      white-space: pre-wrap;
+    }
+    a { color: var(--accent); }
+    .tag {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 2px 8px;
+      margin: 2px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{ topic }}</h1>
+    <p>{{ summary }}</p>
+    <p class="muted">Profile: {{ profile.label }} / Depth: {{ profile.explanation_depth }} / Output: {{ profile.output_style }}</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. 結論</h2>
+      <p>この帳票は、調査ソースを信頼度つきで整理し、プロンプト・Mermaid図・Plotly図へ変換するためのMVP出力です。</p>
+    </section>
+
+    <section>
+      <h2>2. 全体フロー</h2>
+      <div class="mermaid">
+{{ mermaid_code }}
+      </div>
+    </section>
+
+    <section>
+      <h2>3. 情報源一覧</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>タイトル</th>
+            <th>種別</th>
+            <th>信頼度</th>
+            <th>要約</th>
+            <th>タグ</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for record in records %}
+          <tr>
+            <td><a href="{{ record.url }}" target="_blank" rel="noreferrer">{{ record.title }}</a></td>
+            <td>{{ record.source_type }}</td>
+            <td class="score">{{ "%.3f"|format(record.trust_score) }}</td>
+            <td>{{ record.summary }}</td>
+            <td>{% for tag in record.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. スコア可視化</h2>
+      {{ source_score_chart | safe }}
+      {{ source_scatter_chart | safe }}
+    </section>
+
+    <section>
+      <h2>5. 図解・解説の推奨方針</h2>
+      <div class="grid">
+        <div class="card"><h3>初心者向け</h3><p>1枚の全体図、短い説明、例、注意点を中心にする。</p></div>
+        <div class="card"><h3>深掘り向け</h3><p>背景、設計判断、比較、限界、検証方法まで含める。</p></div>
+        <div class="card"><h3>図解資料</h3><p>Mermaidで構成・手順・計画を表し、Plotlyで比較評価を示す。</p></div>
+        <div class="card"><h3>調査更新</h3><p>最新性が重要な情報は随時調査し、信頼度を再評価する。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. 生成プロンプト</h2>
+      <pre>{{ generated_prompt }}</pre>
+    </section>
+  </main>
+</body>
+</html>

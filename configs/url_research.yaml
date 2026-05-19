@@ -1,0 +1,20 @@
+app:
+  title: "URL Research Harness"
+  default_depth: "standard"
+  default_audience: "beginner"
+
+research_modes:
+  quick:
+    label: "かんたん"
+    description: "URL分類と最低限の一次情報を確認します。"
+  standard:
+    label: "標準"
+    description: "READMEや本文から事実・主張・注意点を分離します。"
+  comprehensive:
+    label: "網羅調査"
+    description: "将来的に外部検索・評判・パッケージレジストリ確認を追加する前提のモードです。"
+
+outputs:
+  - html
+  - markdown
+  - json

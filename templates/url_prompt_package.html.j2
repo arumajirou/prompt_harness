@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>URL Prompt Package</title>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; background: #f6f7fb; color: #172033; }
+    header { background: #172033; color: white; padding: 28px 36px; }
+    main { padding: 24px 36px; max-width: 1200px; margin: 0 auto; }
+    .card { background: white; border: 1px solid #e4e7ef; border-radius: 16px; padding: 20px; margin: 18px 0; box-shadow: 0 6px 18px rgba(23,32,51,.05); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #eef2ff; color: #273a8a; margin: 2px; font-size: 12px; }
+    pre { white-space: pre-wrap; word-break: break-word; background: #0f172a; color: #e5e7eb; border-radius: 14px; padding: 16px; overflow-x: auto; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    h2 { margin-top: 0; }
+    .muted { color: #667085; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>URL Prompt Package</h1>
+  <p>指定URLを各LLMへ渡すためのモデル別プロンプト集です。調査レポートではなく、調査・解説を実行させる入力プロンプトです。</p>
+</header>
+<main>
+  <section class="card">
+    <h2>対象URL</h2>
+    <div class="grid">
+      {% for target in package.targets %}
+      <div>
+        <strong>{{ target.label }}</strong><br />
+        <span class="muted">{{ target.source_type }}</span><br />
+        <code>{{ target.url }}</code>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>生成条件</h2>
+    <span class="pill">depth: {{ package.request.depth }}</span>
+    <span class="pill">audience: {{ package.request.audience }}</span>
+    <span class="pill">language: {{ package.request.language }}</span>
+    <span class="pill">evidence: {{ package.request.evidence_mode }}</span>
+    <p>{{ package.request.objective }}</p>
+  </section>
+
+  {% for prompt in package.prompts %}
+  <section class="card">
+    <h2>{{ prompt.model_label }} <span class="muted">({{ prompt.model_key }})</span></h2>
+    <p><strong>系統:</strong> {{ prompt.family }}</p>
+    <details>
+      <summary>モデル別メモ</summary>
+      <ul>
+      {% for note in prompt.notes %}<li>{{ note }}</li>{% endfor %}
+      </ul>
+    </details>
+    <h3>そのまま貼り付けるプロンプト</h3>
+    <pre><code>{{ prompt.prompt }}</code></pre>
+  </section>
+  {% endfor %}
+</main>
+</body>
+</html>

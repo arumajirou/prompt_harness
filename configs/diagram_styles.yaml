@@ -1,0 +1,40 @@
+diagrams:
+  flowchart:
+    label: フローチャート
+    best_for: 全体構成、処理順序、判断分岐
+    output: mermaid
+
+  sequence:
+    label: シーケンス図
+    best_for: ユーザー、CLI、外部サイト、レンダラー間のやり取り
+    output: mermaid
+
+  gantt:
+    label: ガントチャート
+    best_for: 実装計画、進捗管理
+    output: mermaid
+
+  mindmap:
+    label: マインドマップ
+    best_for: 案出し、分類、プロンプト集の棚卸し
+    output: mermaid
+
+  matrix:
+    label: 評価マトリクス
+    best_for: 信頼度と鮮度、難易度と効果の比較
+    output: plotly
+
+  bar:
+    label: 棒グラフ
+    best_for: ソース別スコア比較
+    output: plotly
+
+  scatter:
+    label: 散布図
+    best_for: 信頼度とトレンド性の比較
+    output: plotly
+
+  table:
+    label: 表
+    best_for: 帳票、一覧、比較
+    output: html

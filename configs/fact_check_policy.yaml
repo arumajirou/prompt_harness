@@ -1,0 +1,15 @@
+source_priority:
+  official_api: 1.0
+  official_readme: 0.95
+  release_note: 0.9
+  source_code: 0.85
+  package_registry: 0.8
+  issue_discussion: 0.62
+  community_discussion: 0.38
+  blog: 0.42
+
+rules:
+  - "公式情報と作者主張を分ける"
+  - "ベンチマーク数値は外部検証済みでなければ作者主張として扱う"
+  - "RedditやSNSは仮説生成用であり、最終根拠にしない"
+  - "ライセンス、更新日、archived状態、免責事項を導入判断の注意点に含める"

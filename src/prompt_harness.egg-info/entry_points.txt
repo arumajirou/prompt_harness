@@ -1,0 +1,2 @@
+[console_scripts]
+prompt-harness = prompt_harness.main:app

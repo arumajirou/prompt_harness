@@ -1,0 +1,53 @@
+
+# >>> COMMON_LOCAL_EXCLUDES >>>
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / npm
+node_modules/
+.npm-global/
+.npm/
+.pnpm-store/
+
+# local env / secrets
+.env
+.env.*
+*.key
+*.pem
+*.token
+*.secret
+*password*
+*secret*
+*credential*
+
+# generated outputs
+logs/
+outputs/
+tmp/
+.cache/
+dist/
+build/
+
+# large model / binary files
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# <<< COMMON_LOCAL_EXCLUDES <<<

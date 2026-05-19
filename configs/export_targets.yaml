@@ -1,0 +1,21 @@
+exports:
+  html:
+    enabled: true
+    template: templates/report.html.j2
+    output_dir: outputs/reports
+
+  markdown:
+    enabled: true
+    output_dir: outputs/prompts
+
+  mermaid:
+    enabled: true
+    output_dir: outputs/diagrams
+
+  plotly_html:
+    enabled: true
+    output_dir: outputs/reports
+
+  pdf:
+    enabled: false
+    note: 将来拡張。HTMLからブラウザ印刷またはPlaywrightでPDF化する。

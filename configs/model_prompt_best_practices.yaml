@@ -1,0 +1,112 @@
+version: "0.5.0"
+purpose: "指定URLを各LLMへ渡すための、モデル別プロンプト生成方針。調査レポートを直接作る設定ではない。"
+common:
+  prompt_output_contract:
+    - "このプロンプトは、指定URLの調査・ファクトチェック・初心者向け解説をLLMに実行させるための入力である。"
+    - "最初に結論、次に根拠、最後に検証手順を出させる。"
+    - "確認済み事実、作者・運営者の主張、外部評価、推測、未確認情報を分離させる。"
+    - "READMEやページ本文の説明をそのまま貼らず、判断に役立つ言葉へ再構成させる。"
+    - "初心者向けには、比喩、1分説明、使いどころ、注意点、向いている人を含めさせる。"
+    - "技術者向けには、仕組み、依存技術、導入手順、検証ポイント、代替案を含めさせる。"
+    - "数値主張は、公式値・作者主張・外部検証・未検証のどれかを明示させる。"
+    - "古い情報・変わりやすい情報は、取得日と出典を明記させる。"
+  fact_check_rules:
+    - "一次情報、公式ドキュメント、リポジトリ、リリース、論文を優先する。"
+    - "Reddit、X、ブログ、口コミは仮説生成や評判確認として扱い、最終根拠にしない。"
+    - "GitHubリポジトリではREADME、LICENSE、Releases、Issues、更新日時、依存関係、スター数を分けて確認する。"
+    - "ライセンス、セキュリティ、個人情報、法令、利用規約リスクを明示する。"
+    - "不確かな情報は『未確認』として扱い、断定しない。"
+  target_answer_sections:
+    - "結論カード"
+    - "これは何か"
+    - "初心者向けの直感的説明"
+    - "何が便利か"
+    - "どう動くか"
+    - "確認済み事実"
+    - "作者・運営者の主張"
+    - "外部評価・評判"
+    - "注意点・リスク"
+    - "導入判断"
+    - "検証チェックリスト"
+    - "Mermaid図解"
+    - "参考URL"
+models:
+  openai_gpt_5_5_thinking:
+    label: "GPT-5.5 Thinking"
+    family: "OpenAI reasoning"
+    source_url: "https://developers.openai.com/api/docs/guides/prompt-guidance"
+    best_for: ["複雑な横断調査", "ファクト分離", "技術判断", "コード/設計レビュー"]
+    structure: "markdown_sections"
+    reasoning_policy: "短く成果物優先。内部推論は出力させず、検証済みの最終回答に限定する。"
+    cache_policy: "静的な役割・制約・出力契約を前方に置く。"
+    prompt_rules:
+      - "短く、結果から指定する。過剰な思考手順の強制は避ける。"
+      - "成功条件、制約、根拠、出力形式を明確にする。"
+      - "Markdown/XML風の区切りで入力・制約・出力契約を分ける。"
+      - "ゼロショットを優先し、必要な場合だけ少数の良い例を入れる。"
+      - "調査・ツール利用時は検証ルールと証拠の扱いを明示する。"
+  openai_gpt_5_4_thinking:
+    label: "GPT-5.4 Thinking"
+    family: "OpenAI reasoning"
+    source_url: "https://developers.openai.com/api/docs/guides/prompt-guidance"
+    best_for: ["低コストな調査", "要約", "分類", "下書き生成"]
+    structure: "markdown_sections"
+    reasoning_policy: "GPT-5.5より出力契約をやや具体化し、必要な章を明示する。"
+    cache_policy: "固定指示を前方に置く。"
+    prompt_rules:
+      - "GPT-5.5より出力契約を少し具体化する。"
+      - "目的・入力・制約・形式を明確に分ける。"
+      - "品質が不足する場合は、良い出力例を1〜2個追加する。"
+      - "事実と推測の分離を明示する。"
+  claude:
+    label: "Claude"
+    family: "Anthropic Claude"
+    source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+    best_for: ["長文読解", "丁寧な文章化", "XML構造化", "レビュー"]
+    structure: "xml_tags"
+    reasoning_policy: "成功基準と評価軸を先に示し、最終出力に検証観点を含める。"
+    cache_policy: "役割・評価基準・出力契約を前方に置く。"
+    prompt_rules:
+      - "成功基準と評価方法を先に定義する。"
+      - "XMLタグで<context> <task> <constraints> <output>を明確に分ける。"
+      - "良い例・悪い例を使うと文章品質を安定させやすい。"
+      - "長文資料では、入力文脈と最終タスクを明確に分ける。"
+  gemini:
+    label: "Gemini"
+    family: "Google Gemini"
+    source_url: "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    best_for: ["長文/大規模コンテキスト", "マルチモーダル", "直接的な回答"]
+    structure: "direct_markdown"
+    reasoning_policy: "簡潔・直接的に。大きな文脈の後に具体的な質問を置く。"
+    cache_policy: "重要情報を整理し、最後に実行タスクを置く。"
+    prompt_rules:
+      - "簡潔で直接的な指示にする。冗長な旧来プロンプトは避ける。"
+      - "大きな文脈を渡す場合、最後に具体的な質問を置く。"
+      - "会話的な文体が必要なら明示する。"
+      - "根拠と推論を区別するよう指示する。"
+  grok:
+    label: "Grok"
+    family: "xAI Grok"
+    source_url: "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/best-practices"
+    best_for: ["リアルタイム寄り調査", "X/ニュース反応", "キャッシュを効かせた長い対話"]
+    structure: "stable_prefix_markdown"
+    reasoning_policy: "事実・意見・推測を分け、リアルタイム情報は取得時刻を明示する。"
+    cache_policy: "静的なシステム指示・例・参照資料を前方に置き、追記型にする。"
+    prompt_rules:
+      - "静的なシステム指示・例・参照資料を前方に置く。"
+      - "同じ会話IDで追記型にし、過去メッセージの編集を避ける。"
+      - "事実・意見・推測を分けるよう明示する。"
+      - "リアルタイム情報は取得時刻を明示する。"
+  qwen:
+    label: "Qwen"
+    family: "Qwen / Alibaba"
+    source_url: "https://qwenlm.github.io/blog/qwen3/"
+    best_for: ["ローカル実行", "中国語/多言語", "思考モード切替", "関数呼び出し"]
+    structure: "think_flag_markdown"
+    reasoning_policy: "複雑調査では /think を使い、簡易変換では /no_think を使う。最終出力だけを返す。"
+    cache_policy: "小タスクへ分解し、JSON/Markdownの出力形式を明確化する。"
+    prompt_rules:
+      - "thinkingを使うタスクと使わないタスクを分ける。"
+      - "複雑な推論ではプロンプトチェーンで小タスクに分解する。"
+      - "短い実例と明確なJSON/Markdown出力形式を併用する。"
+      - "Qwen3系では /think と /no_think の使い分けを設計に入れる。"
